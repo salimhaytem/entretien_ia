@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Préparation Entretien IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Écran de démarrage -->
+        <div id="start-screen" class="screen active">
+            <div class="header">
+                <h1>🎓 Préparation Entretien IA</h1>
+                <p class="subtitle">Entraînez-vous avec des questions générées par intelligence artificielle</p>
+            </div>
+            
+            <div class="card">
+                <label for="domaine">Quel est votre domaine ?</label>
+                <input type="text" id="domaine" placeholder="Ex: Développement Web, Marketing Digital..." 
+                       class="input-field" autocomplete="off">
+                <button id="btn-start" class="btn btn-primary">
+                    <span class="btn-text">🚀 Commencer l'entretien</span>
+                </button>
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Génération des questions en cours...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran des questions -->
+        <div id="question-screen" class="screen">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            
+            <div class="question-header">
+                <span id="question-number" class="question-number">Question 1/5</span>
+                <span id="timer" class="timer">⏱️ 01:00</span>
+            </div>
+
+            <div class="card question-card">
+                <div id="question-text" class="question-text"></div>
+                
+                <div class="answer-section">
+                    <label for="reponse">Votre réponse :</label>
+                    <input type="text" id="reponse" class="input-field" 
+                           placeholder="Tapez votre réponse ici..." autocomplete="off">
+                </div>
+
+                <button id="btn-next" class="btn btn-primary">
+                    <span class="btn-text">➡️ Question suivante</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran des résultats -->
+        <div id="results-screen" class="screen">
+            <div class="header">
+                <h1>Résultats de l'entretien</h1>
+            </div>
+
+            <div class="card results-card">
+                <div class="score-container">
+                    <div class="score-circle">
+                        <svg class="score-svg" viewBox="0 0 200 200">
+                            <circle class="score-bg" cx="100" cy="100" r="90"></circle>
+                            <circle id="score-progress" class="score-progress" cx="100" cy="100" r="90"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span id="score-value" class="score-value">0%</span>
+                            <span class="score-label">Réussite</span>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <h2 id="score-title">Excellent travail !</h2>
+                        <p id="score-subtitle"></p>
+                    </div>
+                </div>
+
+                <div class="corrections-section">
+                    <h3>🔍 Corrections détaillées</h3>
+                    <div id="corrections-list" class="corrections-list"></div>
+                </div>
+
+                <button id="btn-restart" class="btn btn-secondary">
+                    🔄 Recommencer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
